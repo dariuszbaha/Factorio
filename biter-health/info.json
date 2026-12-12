@@ -1,7 +1,7 @@
 {
   "name": "biter-health",
-  "version": "0.3.3",
-  "title": "Biter Health",
+  "version": "0.3.4",
+  "title": "Factorio Quean biters",
   "author": "Dariusz",
   "factorio_version": "2.1",
   "dependencies": ["base"],

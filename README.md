@@ -1,6 +1,6 @@
-# Biter Health
+# Factorio Quean biters
 
-Biter Health lets you set the maximum health of biters and spitters in Factorio 2.1 and add an optional late-game Quean tier. It only requires the base game.
+Factorio Quean biters lets you set the maximum health of biters and spitters in Factorio 2.1 and add an optional late-game Quean tier. It only requires the base game.
 
 ## Features
 
@@ -12,9 +12,9 @@ Biter Health lets you set the maximum health of biters and spitters in Factorio 
 ## Install
 
 1. Close Factorio.
-2. Copy a Biter Health release ZIP into your Factorio `mods` folder. Keep the ZIP intact. To package a Git checkout, follow the build command below. [Factorio Wiki guide to installing mods](https://wiki.factorio.com/Modding#Mod_portal_(website))
-3. If you're upgrading from an older version, move the older Biter Health ZIP out of the `mods` folder.
-4. Open Factorio, go to **Mods** from the main menu, and enable **Biter Health**.
+2. Copy a `biter-health` release ZIP into your Factorio `mods` folder. Keep the ZIP intact. To package a Git checkout, follow the build command below. [Factorio Wiki guide to installing mods](https://wiki.factorio.com/Modding#Mod_portal_(website))
+3. If you're upgrading from an older version, move the older `biter-health` ZIP out of the `mods` folder.
+4. Open Factorio, go to **Mods** from the main menu, and enable **Factorio Quean biters**.
 
 Use the `mods` folder under your Factorio user data directory. These are the default locations. [Factorio Wiki guide to the user data directory](https://wiki.factorio.com/User_data_directory)
 
@@ -29,12 +29,12 @@ Use the `mods` folder under your Factorio user data directory. These are the def
 Run this from the repository root after committing the mod source. Use the version in [info.json](biter-health/info.json) in both the ZIP name and the folder prefix.
 
 ```sh
-git archive --format=zip --prefix=biter-health_0.3.3/ --output=biter-health_0.3.3.zip HEAD:biter-health
+git archive --format=zip --prefix=biter-health_0.3.4/ --output=biter-health_0.3.4.zip HEAD:biter-health
 ```
 
 ## Configure enemy health
 
-From the main menu, open **Settings → Mod settings → Startup** and find **Biter Health**. For example, enter `500` in **Big biter max health** and `15` in **Small biter max health**. Those two types will use the exact HP you entered, and any type with a `0` field will use the multiplier. Confirm your changes and restart Factorio to apply them. [Factorio Wiki guide to startup settings](https://wiki.factorio.com/Settings#Mod_settings)
+From the main menu, open **Settings → Mod settings → Startup** and find **Factorio Quean biters**. For example, enter `500` in **Big biter max health** and `15` in **Small biter max health**. Those two types will use the exact HP you entered, and any type with a `0` field will use the multiplier. Confirm your changes and restart Factorio to apply them. [Factorio Wiki guide to startup settings](https://wiki.factorio.com/Settings#Mod_settings)
 
 ## Quean enemies
 
