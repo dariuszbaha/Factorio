@@ -29,7 +29,7 @@ Use the `mods` folder under your Factorio user data directory. These are the def
 Run this from the repository root after committing the mod source. Use the version in [info.json](biter-health/info.json) in both the ZIP name and the folder prefix.
 
 ```sh
-git archive --format=zip --prefix=biter-health_0.3.4/ --output=biter-health_0.3.4.zip HEAD:biter-health
+git archive --format=zip --prefix=biter-health_0.4.3/ --output=biter-health_0.4.3.zip HEAD:biter-health
 ```
 
 ## Configure enemy health
@@ -43,3 +43,22 @@ Select **Enable Quean biters and spitters** in the startup settings and restart 
 The Quean Spitter deals 120 acid damage on impact and 720 acid damage per second from a fresh puddle. Both values are set by `spit.damage_modifier` in [queans.lua](biter-health/queans.lua).
 
 Quean Biters spawn from biter nests and Quean Spitters from spitter nests. With the vanilla nest rosters, Queans account for 5% of spawns at 95% evolution, 15% at 99%, and 17% from 99.9% onward. The share removed from the v0.3.0 Quean curve goes to Behemoths. [Factorio spawn-weight documentation](https://lua-api.factorio.com/latest/types/UnitSpawnDefinition.html)
+
+## Hive AI and attack wave size
+
+In **Settings → Mod settings → Map**, enable **Biter hive AI** to let some native Nauvis attack waves try a less defended approach above 35% evolution. From 60% evolution, squads share fading memories of casualties and defenses they destroyed. Hive AI defaults to off.
+
+**Maximum attack wave multiplier** is independent of route choice. It defaults to `1`, which uses the original wave sizes. The multiplier grows linearly from `1` at 35% evolution to your chosen value at 100%, with room for up to 96 added units per wave. At 80% evolution, a maximum of `2` gives a wave about 69% more units if there is room to place them. Use this with the Deathworld preset to increase late-game wave size while keeping that preset's map settings.
+
+Reinforcements emerge in short batches beside nearby nests and run to the rally point. Eligible waves wait up to 12 in-game seconds for them, then resume the attack. Blocked routes, combat, and destroyed nests can still reduce the number of recruits that join.
+
+Both options apply to native Nauvis biter and spitter attack squads. Rampant, Rampant Fixed, and Smart Enemies take priority when active.
+
+## Native attack recruitment
+
+Two more settings under **Mod settings → Map** change how Factorio assembles its own waves across the map, at every evolution level.
+
+- **Native attack group cap** sets the number of recruitment slots. Small and Medium biters and spitters use one slot each, Big units use two, and Behemoths use three. Use `0` for the map's original cap. Deathworld normally uses 200 slots.
+- **Native attack pollution cost multiplier** scales the map's existing cost of sending a unit to attack. Use `1` for the original cost. A value of `0.5` on Deathworld gives an effective multiplier of `0.25`, because Deathworld starts at `0.5`.
+
+For larger native Deathworld waves, try a cap of `400` and a cost multiplier of `0.5`. Leave **Maximum attack wave multiplier** at `1` to use engine recruitment alone. The values apply live to the current map. Reset the two native options to `0` and `1` to restore the previous map values before removing the mod.

@@ -1,4 +1,4 @@
-local size_multiplier = 1.1
+local size_multiplier = 1.0
 local dark_yellow = {0.64, 0.46, 0.05, 1}
 local bright_yellow = {1, 0.89, 0.08, 0.85}
 
@@ -14,6 +14,12 @@ local function copy_quean(name, behemoth_name, order)
 end
 
 local biter, biter_corpse = copy_quean("quean-biter", "behemoth-biter", "b-a-e")
+biter.icons = biter.icons or {{icon = biter.icon, icon_size = biter.icon_size}}
+biter.icon = nil
+for _, layer in ipairs(biter.icons) do
+  layer.tint = {r = 1, g = 0.76, b = 0.42, a = 1}
+end
+
 local biter_scale = behemoth_biter_scale * size_multiplier
 local bite = biter.attack_parameters
 biter.run_animation = biterrunanimation(biter_scale, dark_yellow, bright_yellow)

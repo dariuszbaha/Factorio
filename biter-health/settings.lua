@@ -1,6 +1,6 @@
 local units = require("units")
 
-local startup_settings = {
+local mod_settings = {
   {
     type = "double-setting",
     name = "biter-health-multiplier",
@@ -17,10 +17,44 @@ local startup_settings = {
     order = "c",
     default_value = false,
   },
+  {
+    type = "bool-setting",
+    name = "biter-health-hive-ai",
+    setting_type = "runtime-global",
+    order = "a",
+    default_value = false,
+  },
+  {
+    type = "double-setting",
+    name = "biter-health-hive-wave-multiplier",
+    setting_type = "runtime-global",
+    order = "b",
+    default_value = 1,
+    minimum_value = 1,
+    maximum_value = 3,
+  },
+  {
+    type = "int-setting",
+    name = "biter-health-native-attack-group-cap",
+    setting_type = "runtime-global",
+    order = "c",
+    default_value = 0,
+    minimum_value = 0,
+    maximum_value = 4294967295,
+  },
+  {
+    type = "double-setting",
+    name = "biter-health-native-attack-pollution-cost",
+    setting_type = "runtime-global",
+    order = "d",
+    default_value = 1,
+    minimum_value = 0,
+    maximum_value = 1,
+  },
 }
 
 for index, unit in ipairs(units) do
-  startup_settings[#startup_settings + 1] = {
+  mod_settings[#mod_settings + 1] = {
     type = "double-setting",
     name = "biter-health-" .. unit.name,
     setting_type = "startup",
@@ -33,4 +67,4 @@ for index, unit in ipairs(units) do
   }
 end
 
-data:extend(startup_settings)
+data:extend(mod_settings)

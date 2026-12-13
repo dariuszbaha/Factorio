@@ -1,9 +1,9 @@
 {
   "name": "biter-health",
-  "version": "0.3.4",
+  "version": "0.4.3",
   "title": "Factorio Quean biters",
   "author": "Dariusz",
   "factorio_version": "2.1",
   "dependencies": ["base"],
-  "description": "Set maximum health for biters and spitters, scale health with a shared multiplier, and optionally add late-game Quean enemies."
+  "description": "Configure biter and spitter health, optional Quean enemies, adaptive attack routes, reinforcements, and native attack recruitment."
 }
